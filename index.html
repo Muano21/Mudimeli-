@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudimeli Secondary School - NSC Results Countdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            margin: 20px 0 10px;
+        }
+
+        .logo .cap {
+            width: 90px;
+            height: 90px;
+            background-color: maroon;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 50px;
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.6);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: maroon;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-box {
+            background-color: maroon;
+            color: #fff;
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        .label {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .release {
+            color: #bbb;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .achievements {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+
+        .achievement {
+            background-color: rgba(128, 0, 0, 0.25);
+            border-radius: 50px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .achievement span {
+            font-size: 2rem;
+        }
+
+        .footer-text {
+            color: #ffd700;
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Extra small phones */
+        @media (max-width: 360px) {
+            .time-box {
+                width: 70px;
+                height: 70px;
+                font-size: 2.4rem;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .achievement {
+                font-size: 1.15rem;
+                padding: 14px 20px;
+            }
+
+            .achievement span {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="cap">🎓</div>
+        </div>
+
+        <h1>MUDIMELI</h1>
+        <h2>SECONDARY SCHOOL</h2>
+        <p class="subtitle">NSC Results Countdown</p>
+
+        <div class="countdown">
+            <div class="time-unit">
+                <div class="time-box" id="days">00</div>
+                <div class="label">Days</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-box" id="hours">00</div>
+                <div class="label">Hours</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-box" id="minutes">00</div>
+                <div class="label">Minutes</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-box" id="seconds">00</div>
+                <div class="label">Seconds</div>
+            </div>
+        </div>
+
+        <p class="release">Results Release: 13 January 2026 • 00:00</p>
+
+        <div class="achievements">
+            <div class="achievement">
+                <span>🏆</span> #100% PASS RATE
+            </div>
+            <div class="achievement">
+                <span>⭐</span> #100% BACHELOR'S
+            </div>
+            <div class="achievement">
+                <span>🎯</span> #0% DIPLOMA
+            </div>
+            <div class="achievement">
+                <span>🎓</span> #0% HIGHER CERTIFICATE
+            </div>
+        </div>
+
+        <p class="footer-text">Excellence is an attitude not a skill</p>
+    </div>
+
+    <script>
+        // Target: 13 January 2026, 00:00:00 (South Africa time - no timezone offset needed if local)
+        const targetDate = new Date('2026-01-13T00:00:00');
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = targetDate - now;
+
+            if (difference <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
